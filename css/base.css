@@ -1,0 +1,40 @@
+/* Couleurs, thèmes, bases typographiques et éléments communs */
+:root {
+  --bg: #1f1d2e;
+  --win: #262439;
+  --bar: #35314f;
+  --ink: #ece6d8;
+  --muted: #a29db6;
+  --amber: #f0a45d;
+  --teal: #6fc3b2;
+  --rule: #433f5e;
+  --shadow: #131220;
+  --pix: "Pixelify Sans", "Courier New", monospace;
+  --body: "Schibsted Grotesk", "Segoe UI", Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+:root[data-theme="marine"] { --bg: #0e1a2b; --win: #14243a; --bar: #1d3350; --ink: #e6edf5; --muted: #8fa3bb; --amber: #ffb454; --teal: #5fd0c5; --rule: #2a4466; --shadow: #08101c; }
+:root[data-theme="nuit"] { --bg: #141416; --win: #1c1c20; --bar: #26262c; --ink: #ececec; --muted: #9a9aa5; --amber: #f0a45d; --teal: #6fc3b2; --rule: #34343c; --shadow: #0a0a0c; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.5 var(--body); -webkit-font-smoothing: antialiased; background-color: var(--bg); }
+a { color: var(--ink); text-decoration-color: var(--amber); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+a:hover { color: var(--amber); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: min(1520px, 94vw); margin: 0 auto; padding: 0 1.25rem; }
+h3 { margin: 0; font: 600 1.05rem/1.3 var(--body); }
+.date { color: var(--muted); font-size: 0.9rem; }
+.stack { color: var(--muted); font-size: 0.9rem; }
+.tag { border: 1px solid var(--rule); padding: 0 0.45rem; }
+
+/* Fenêtres */
+.win { background: color-mix(in srgb, var(--win) 95%, transparent); border: 2px solid var(--rule); box-shadow: 5px 5px 0 var(--shadow); min-width: 0; }
+.win > h2 { margin: 0; padding: 0.35rem 0.8rem; background: var(--bar); border-bottom: 2px solid var(--rule); font: 500 1.05rem/1.3 var(--pix); color: var(--amber); display: flex; align-items: center; gap: 0.6rem; }
+.win > h2::before { content: ""; width: 9px; height: 9px; background: var(--teal); flex: none; }
+.body { padding: 1rem 1.1rem 1.1rem; }
+
+/* Grille principale */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; padding-bottom: 2.5rem; }
+.c12 { grid-column: span 12; }
+footer { padding: 0.5rem 0 2.5rem; color: var(--muted); font-size: 0.88rem; }

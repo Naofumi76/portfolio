@@ -1,54 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Portfolio</title>
-	<link rel="stylesheet" href="src/styles/styles.css">
-	<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Sannier, développeur full-stack</title>
+<meta name="description" content="Nathan Sannier, développeur full-stack (Golang, Python, React) près de Rouen. Outils métier, traduction de jeux rétro.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nathan Sannier, développeur full-stack">
+<meta property="og:description" content="Golang, Python, React. Des outils métier, des projets de formation et de la traduction de jeux rétro.">
+<meta property="og:url" content="https://naofumi76.github.io/portfolio/">
+<meta property="og:image" content="https://naofumi76.github.io/portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/ambiance.css">
+<link rel="stylesheet" href="css/stack.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/timeline.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/gallery.css">
+<script>
+  // Thème mémorisé, posé avant le premier affichage pour éviter un flash de couleurs (la suite est dans js/core/theme.js)
+  try { var t = localStorage.getItem("theme"); if (/^(indigo|marine|nuit)$/.test(t)) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<script type="module" src="js/main.js"></script>
 </head>
-
 <body>
-	<nav class="navbar">
-		<ul>
-			<li><a href="#" data-section="home">Home</a></li>
-			<li><a href="#" data-section="about">About Me</a></li>
-			<li><a href="#" data-section="projects">Projects</a></li>
-			<li><a href="#" data-section="school">School</a></li>
-			<li><a href="#" data-section="skills">Skills</a></li>
-			<li><a href="#" data-section="contact">Contact</a></li>
-		</ul>
-	</nav>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="fade" aria-hidden="true"></div>
 
-	<main>
-		<div id="content-container">
-			<!-- Content of the current section -->
-		</div>
-	</main>
+<div class="wrap">
+  <header class="hero">
+    <canvas id="hero" aria-hidden="true"></canvas>
+    <div>
+      <h1 class="sr">Nathan Sannier</h1>
+      <div id="slot"></div>
+      <p class="lead">Développeur full-stack. Je construis des outils métier en Go, Python et React, et je traduis des jeux rétro sur mon temps libre.</p>
+      <nav class="menu" aria-label="Navigation">
+        <a href="#stack">Outils</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="side">
+      <aside class="win fiche" aria-label="Fiche">
+      <h2><svg data-sprite viewBox="0 0 8 7" aria-hidden="true"></svg>Fiche</h2>
+      <div class="body">
+        <dl>
+          <dt>Poste</dt><dd>Alternant au cabinet Martini, de 2026 à 2028</dd>
+          <dt>Formation</dt><dd>Zone01 Rouen, Bac+5 développeur full-stack</dd>
+          <dt>Base</dt><dd>Saint-Étienne-du-Rouvray, Normandie</dd>
+          <dt>Stack du moment</dt><dd>Golang, Python, React</dd>
+          <dt>Mode</dt><dd>Télétravail ou présentiel, permis B</dd>
+          <dt>Contact</dt><dd><a href="mailto:sanniernathan@gmail.com">sanniernathan@gmail.com</a></dd>
+        </dl>
+      </div>
+    </aside>
+      <section class="win opts" aria-label="Réglages d’ambiance">
+        <h2>Ambiance</h2>
+        <div class="body">
+          <p class="hint">Ces boutons changent l’arrière-plan, les couleurs et le poids des animations.</p>
+          <div class="grp"><span class="lbl">Fond</span>
+            <div class="btns" id="bg-choices" role="group" aria-label="Fond d’écran"></div>
+          </div>
+          <div class="grp"><span class="lbl">Couleurs</span>
+            <div class="btns" role="group" aria-label="Thème de couleurs">
+              <button type="button" data-theme-btn="indigo" aria-pressed="true"><i style="--sw:#35314f"></i>Indigo</button>
+              <button type="button" data-theme-btn="marine" aria-pressed="false"><i style="--sw:#1d3350"></i>Marine</button>
+              <button type="button" data-theme-btn="nuit" aria-pressed="false"><i style="--sw:#26262c"></i>Nuit</button>
+            </div>
+          </div>
+          <div class="grp"><span class="lbl">Animations</span>
+            <div class="btns" role="group" aria-label="Poids des animations">
+              <button type="button" data-lite-btn="0" aria-pressed="true">Complètes</button>
+              <button type="button" data-lite-btn="1" aria-pressed="false">Légères</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </header>
 
-	<footer class="footer">
-		<div class="social-icons">
-			<a href="https://github.com/Naofumi76" target="_blank">
-				<img src="src/img/github-icon.svg" alt="GitHub">
-			</a>
-			<a href="https://www.linkedin.com/in/nathan-sannier-0b6685355/" target="_blank">
-				<img src="src/img/linkedin-icon.svg" alt="LinkedIn">
-			</a>
-			<a href="mailto:sanniernathan@gmail.com">
-				<img src="src/img/gmail-icon.svg" alt="Email">
-			</a>
-			<a href="https://discord.com" target="_blank">
-				<img src="src/img/discord-icon.svg" alt="Discord">
-			</a>
-			<a href="src/files/Nathan_Sannier_CV.pdf" download="Nathan_Sannier_CV.pdf">
-				<img src="src/img/cv-icon.png" alt="CV">
-			</a>			
-		</div>
-		<div>© 2025 SANNIER Nathan | All Rights Reserved</div>
-	</footer>
+  <main class="grid">
 
-	<script type="module" src="src/js/main.js"></script>
+    <section class="win c12" id="stack">
+      <h2>Outils</h2>
+      <div class="body">
+        <div class="skill"><b>backend</b><div class="chips"><span>Golang</span><span>Python</span><span>Django</span><span>Flask</span><span>Java</span></div></div>
+        <div class="skill"><b>frontend</b><div class="chips"><span>HTML</span><span>CSS</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span></div></div>
+        <div class="skill"><b>api et data</b><div class="chips"><span>GraphQL</span><span>PostgreSQL</span><span>SQLite</span></div></div>
+        <div class="skill"><b>outils</b><div class="chips"><span>Git</span><span>Jenkins</span><span>SonarQube</span></div></div>
+      </div>
+    </section>
+
+    <section class="win c12" id="projets">
+      <h2>Projets</h2>
+      <div class="body">
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button type="button" data-f="all" aria-pressed="true">Tout</button>
+          <button type="button" data-f="go" aria-pressed="false">Go</button>
+          <button type="button" data-f="python" aria-pressed="false">Python</button>
+          <button type="button" data-f="react" aria-pressed="false">React</button>
+          <button type="button" data-f="java" aria-pressed="false">Java</button>
+          <button type="button" data-f="graphql" aria-pressed="false">GraphQL</button>
+          <button type="button" data-f="jeux" aria-pressed="false">Jeux</button>
+          <button type="button" data-f="traduction" aria-pressed="false">Traduction</button>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+
+    <section class="win c12" id="parcours">
+      <h2>Parcours</h2>
+      <div class="body">
+        <div class="legend"><span class="k">Formation</span><span class="k e">Expérience</span></div>
+        <ol class="tline">
+          <li class="now"><span>aujourd’hui</span></li>
+          <li class="ti e"><div class="tcard">
+            <span class="date">2026 à 2028</span>
+            <h3>Alternant, gestion de la plateforme</h3>
+            <p class="who">Cabinet Martini</p>
+            <p>Je maintiens et je fais évoluer la plateforme d’un cabinet d’expertise comptable : un ERP qui regroupe de nombreux outils au même endroit. J’ajoute des fonctionnalités et je corrige ce qui gêne les équipes au quotidien.</p>
+            <p class="stack">Golang, Python, React</p>
+          </div></li>
+          <li class="ti f"><div class="tcard">
+            <span class="date">depuis août 2026</span>
+            <h3>Bac+5 développeur full-stack</h3>
+            <p class="who">Zone01 Rouen</p>
+            <p>Serveur Ubuntu monté et sécurisé de zéro : réseau, pare-feu, SSH, FTP, MySQL, WordPress, sauvegardes avec cron.</p>
+          </div></li>
+          <li class="ti e"><div class="tcard">
+            <span class="date">janvier à mars 2026</span>
+            <h3>Développeur d’une application web métier</h3>
+            <p class="who">McDonald’s Rouen</p>
+            <p>J’ai créé un ERP qui centralise les données de l’entreprise : planning des employés, gestion des fonds, statut des restaurants. Il remplace Excel et les envois de fichiers, et évite les confusions entre équipes.</p>
+            <p class="stack">Python, PostgreSQL, Flask, TypeScript, React, Tailwind CSS</p>
+          </div></li>
+          <li class="ti f"><div class="tcard">
+            <span class="date">juin 2024 à juin 2026</span>
+            <h3>Bac+3 développeur full-stack</h3>
+            <p class="who">Zone01 Rouen</p>
+            <p>Social-network, lem-in, marketplace Java et Angular.</p>
+          </div></li>
+          <li class="ti f"><div class="tcard">
+            <span class="date">2023 à 2024</span>
+            <h3>L1 Informatique</h3>
+            <p class="who">Université de Rouen</p>
+            <p>C, assembleur, algorithmie, mathématiques.</p>
+          </div></li>
+          <li class="ti f"><div class="tcard">
+            <span class="date">2020 à 2023</span>
+            <h3>Baccalauréat général, mention Bien</h3>
+            <p class="who">Lycée Marcel Sembat</p>
+            <p>Mathématiques, numérique et sciences informatiques, physique-chimie.</p>
+          </div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="win c12 contact" id="contact">
+      <h2>Contact</h2>
+      <div class="body">
+        <div class="dlg">
+          <span class="tab"><svg data-env viewBox="0 0 12 8" aria-hidden="true"></svg>Nathan</span>
+          <p><span class="sr">Un projet, une mission, une question sur un de mes mods ?
+Écris-moi, on en parle.</span><span id="dtext" aria-hidden="true">Un projet, une mission, une question sur un de mes mods ?
+Écris-moi, on en parle.</span></p>
+          <span class="cur go" aria-hidden="true"></span>
+        </div>
+        <ul class="choices" id="choices">
+          <li><a href="mailto:sanniernathan@gmail.com?subject=Contact%20depuis%20ton%20portfolio"><span class="cur"></span><b>M’écrire</b><i>sanniernathan@gmail.com</i></a></li>
+          <li><a href="tel:+33650387459"><span class="cur"></span><b>Appeler</b><i>06 50 38 74 59</i></a></li>
+          <li><a href="https://github.com/Naofumi76"><span class="cur"></span><b>Voir mon GitHub</b><i>Naofumi76</i></a></li>
+          <li><a href="CV_Nathan_SANNIER.pdf" download><span class="cur"></span><b>Télécharger mon CV</b><i>PDF</i></a></li>
+          <li><button type="button" id="copy"><span class="cur"></span><b>Copier mon e-mail</b><i>presse-papiers</i></button></li>
+        </ul>
+        <p class="loc">Saint-Étienne-du-Rouvray, Normandie. Télétravail ou présentiel.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Nathan Sannier, 2026</footer>
+</div>
+
+<button type="button" id="hudbtn" aria-pressed="false" title="Cache le texte pour profiter du fond (touche H)">Masquer l’interface</button>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal">
+    <div class="mh">
+      <div class="cov" id="mc" aria-hidden="true"></div>
+      <div><h2 id="mt"></h2><p id="mk"></p></div>
+      <button type="button" class="x" id="mx" aria-label="Fermer">&#10005;</button>
+    </div>
+    <div class="mb">
+      <div>
+        <div class="stage" id="st"></div>
+        <div class="thumbs" id="th"></div>
+        <div class="mdesc" id="md"></div>
+      </div>
+      <aside class="det"><h3>Détails</h3><dl id="dl"></dl></aside>
+    </div>
+  </div>
+</div>
+
 </body>
-
 </html>

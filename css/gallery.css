@@ -1,0 +1,34 @@
+/* Pop-up galerie d’un projet */
+.ov { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--shadow) 88%, transparent); display: none; overflow: auto; padding: 2rem 1rem; }
+.ov.on { display: block; }
+.modal { max-width: 1120px; margin: 0 auto; background: var(--win); border: 2px solid var(--rule); box-shadow: 6px 6px 0 var(--shadow); }
+.mh { display: flex; gap: 1rem; align-items: center; padding: 0.9rem 1.2rem; background: var(--bar); border-bottom: 2px solid var(--rule); }
+.cov { width: 54px; height: 54px; flex: none; background: var(--amber); color: var(--bg); font: 500 1.9rem var(--pix); display: grid; place-items: center; }
+.mh h2 { margin: 0; font: 500 clamp(1.3rem, 3vw, 1.9rem)/1.1 var(--pix); }
+.mh p { margin: 0.2rem 0 0; color: var(--muted); }
+.x { margin-left: auto; width: 2.4rem; height: 2.4rem; background: var(--bg); color: var(--ink); border: 2px solid var(--rule); cursor: pointer; font-size: 1rem; }
+.x:hover { border-color: var(--amber); color: var(--amber); }
+.mb { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 1.5rem; padding: 1.2rem; }
+.stage { position: relative; aspect-ratio: 16 / 9; background: var(--shadow); border: 2px solid var(--rule); overflow: hidden; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.4s; }
+.stage img.on { opacity: 1; }
+.bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--amber); }
+.bar.run { animation: fill 5s linear forwards; }
+@keyframes fill { to { width: 100%; } }
+.arr { position: absolute; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 3.2rem; background: rgba(20, 18, 31, 0.75); color: var(--ink); border: 2px solid var(--rule); font-size: 1.5rem; cursor: pointer; z-index: 2; }
+.arr:hover { border-color: var(--amber); color: var(--amber); }
+.arr.p { left: 0.6rem; } .arr.n { right: 0.6rem; }
+.thumbs { position: relative; display: flex; gap: 0.5rem; margin-top: 0.6rem; overflow-x: auto; padding-bottom: 0.4rem; }
+.thumbs button { flex: none; width: 118px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid var(--rule); background: none; cursor: pointer; opacity: 0.6; }
+.thumbs button:hover { opacity: 1; }
+.thumbs button.on { border-color: var(--amber); opacity: 1; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mdesc { margin-top: 0.8rem; }
+.mdesc p { margin: 0 0 0.7rem; max-width: 70ch; }
+.det h3 { margin: 0 0 0.6rem; font: 500 1.1rem var(--pix); color: var(--amber); }
+.det dl { margin: 0; display: grid; grid-template-columns: 6rem 1fr; border: 2px solid var(--rule); }
+.det dt, .det dd { margin: 0; padding: 0.55rem 0.7rem; border-top: 1px solid var(--rule); }
+.det dt:first-of-type, .det dt:first-of-type + dd { border-top: 0; }
+.det dt { color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 920px) { .mb { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .thumbs button { width: 96px; } }

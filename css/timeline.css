@@ -1,0 +1,28 @@
+/* Parcours : frise chronologique */
+.legend { display: flex; gap: 1.4rem; margin-bottom: 1.1rem; font-size: 0.92rem; color: var(--muted); }
+.legend .k::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; background: var(--teal); }
+.legend .e::before { background: var(--amber); }
+.tline { list-style: none; margin: 0; padding: 0; position: relative; }
+.tline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--rule); }
+.tline li { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); margin-bottom: 1rem; position: relative; }
+.tline li:last-child { margin-bottom: 0; }
+.tline li::before { content: ""; grid-column: 2; grid-row: 1; justify-self: center; width: 14px; height: 14px; margin-top: 0.95rem; background: var(--teal); border: 3px solid var(--win); box-sizing: content-box; position: relative; z-index: 1; }
+.tline li.e::before { background: var(--amber); }
+.tline li.now { display: block; text-align: center; }
+.tline li.now::before { display: none; }
+.tline li.now span { position: relative; z-index: 1; display: inline-block; background: var(--amber); color: var(--bg); font: 500 0.95rem var(--pix); padding: 0.1rem 0.9rem; }
+.tcard { grid-row: 1; background: var(--bg); border: 2px solid var(--rule); border-top: 3px solid var(--teal); padding: 0.7rem 0.95rem 0.8rem; }
+.tcard:hover { background: var(--bar); }
+.ti.f .tcard { grid-column: 1; }
+.ti.e .tcard { grid-column: 3; border-top-color: var(--amber); }
+.tcard .date { font-size: 0.88rem; color: var(--muted); }
+.tcard h3 { font-size: 1.05rem; margin: 0.1rem 0; }
+.tcard .who { color: var(--teal); margin: 0 0 0.3rem; font-size: 0.93rem; }
+.tcard p { margin: 0.2rem 0; font-size: 0.95rem; }
+@media (max-width: 760px) {
+  .tline::before { left: 12px; }
+  .tline li { grid-template-columns: 24px minmax(0, 1fr); }
+  .tline li::before { grid-column: 1; }
+  .ti.f .tcard, .ti.e .tcard { grid-column: 2; }
+  .tline li.now { text-align: left; padding-left: 0; }
+}

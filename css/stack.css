@@ -1,0 +1,7 @@
+/* Outils */
+#stack .body { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.6rem; }
+#stack .skill b { display: block; margin-bottom: 0.35rem; padding-top: 0.15rem; color: var(--teal); font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chips span { border: 1px solid var(--rule); background: var(--bg); padding: 0.05rem 0.55rem; font-size: 0.9rem; }
+@media (max-width: 920px) { #stack .body { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { #stack .body { grid-template-columns: 1fr; } }

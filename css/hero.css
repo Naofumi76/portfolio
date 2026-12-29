@@ -1,0 +1,14 @@
+/* Haut de page : nom en pixels, menu, fiche */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem; align-items: start; padding: 2.5rem 0 2rem; }
+#hero { position: absolute; top: 0; z-index: 3; display: block; image-rendering: pixelated; touch-action: pan-y; pointer-events: none; }
+#slot { max-width: 100%; }
+.lead { font-size: 1.2rem; line-height: 1.4; margin: 1.6rem 0 1rem; max-width: 36rem; text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+.menu { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.menu a { background: var(--bg); text-decoration: none; border: 2px solid var(--rule); padding: 0.2rem 0.8rem; font-weight: 600; font-size: 0.95rem; }
+.menu a:hover { border-color: var(--amber); }
+.side { display: grid; gap: 1.5rem; min-width: 0; }
+.fiche dl { margin: 0; display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.55rem 0.8rem; font-size: 0.96rem; }
+.fiche dt { color: var(--teal); }
+.fiche dd { margin: 0; }
+.fiche h2 svg { width: 16px; height: 14px; flex: none; }
+@media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }

@@ -1,0 +1,23 @@
+/* Projets : filtres et tuiles */
+.filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.filters button { font: 500 0.9rem var(--pix); background: var(--bg); color: var(--ink); border: 2px solid var(--rule); padding: 0.15rem 0.8rem; cursor: pointer; }
+.filters button:hover { border-color: var(--amber); }
+.filters button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.tile { grid-column: span 2; display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 2px solid var(--rule); background: var(--bg); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tile.big { grid-column: span 3; margin: 0 0 0.6rem; word-break: break-word; }
+.tile:hover { border-color: var(--amber); }
+.tile.off { display: none; }
+.tile p { margin: 0; font-size: 0.95rem; }
+.tile p.langs { color: var(--muted); font-size: 0.88rem; }
+.thumb { aspect-ratio: 16 / 9; width: 100%; display: block; object-fit: cover; border-bottom: 2px solid var(--rule); background: var(--shadow); }
+.tile:hover .thumb { filter: brightness(1.15); }
+.tile .tb { padding: 0.7rem 0.9rem 0.85rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.tile .foot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+.tile .more { color: var(--amber); font: 500 0.95rem var(--pix); }
+.tile .tag { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+@media (max-width: 920px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile, .tile.big { grid-column: span 1; }
+}
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
